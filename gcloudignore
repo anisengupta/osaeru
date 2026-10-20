@@ -1,0 +1,11 @@
+# Files gcloud leaves out when uploading the source for `gcloud run deploy --source .`
+.gcloudignore
+.git
+.github
+gha-creds-*.json
+**/__pycache__
+.pytest_cache
+.coverage
+tests/
+docs/
+*.sqlite3
