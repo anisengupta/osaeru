@@ -55,12 +55,14 @@ def list_chat_messages(conn: Connection, limit: int = 200) -> List[Row]:
     Returns:
         List[Row]: A list of messages.
     """
-    return (
+    newest_first = (
         conn.execute(
             select(chat_messages)
-            .order_by(chat_messages.c.created_at, chat_messages.c.id)
+            .order_by(chat_messages.c.crated_at.desc(), chat_messages.c.id.desc())
             .limit(limit)
         )
         .mappings()
         .all()
     )
+    
+    return list(reversed(newest_first))
