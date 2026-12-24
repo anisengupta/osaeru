@@ -606,13 +606,11 @@ class TestChat:
         add_chat_message(conn, "user", "about that session", session_id=sid)
         assert list_chat_messages(conn)[0]["session_id"] == sid
 
-    def test_list_respects_limit(self, conn):
+    def test_list_respects_limit_keeping_the_newest(self, conn):
         for i in range(4):
             add_chat_message(conn, "assistant", str(i))
-        assert [m["content"] for m in list_chat_messages(conn, limit=2)] == [
-            "0",
-            "1",
-        ]
+        # The newest messages, still oldest-first so the conversation reads in order.
+        assert [m["content"] for m in list_chat_messages(conn, limit=2)] == ["2", "3"]
 
 
 # ---- recommendations ---------------------------------------------------------------
