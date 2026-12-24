@@ -1,0 +1,9 @@
+# Lint settings for local runs and CI (`ruff check .`).
+target-version = "py312"
+line-length = 100
+extend-exclude = ["src/osaeru/web/static"]
+
+[lint]
+# Ruff's defaults (syntax errors, undefined names, unused imports/variables),
+# plus bugbear, which catches common real bugs (mutable defaults, etc.).
+select = ["E4", "E7", "E9", "F", "B"]
