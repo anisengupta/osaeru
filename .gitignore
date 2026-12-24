@@ -179,3 +179,8 @@ cython_debug/
 
 .briefcase/
 osaeru.dist-info/
+# Credentials written by google-github-actions/auth
+gha-creds-*.json
+
+# Local app data
+*.sqlite3
